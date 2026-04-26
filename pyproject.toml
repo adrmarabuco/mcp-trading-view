@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tradingview-mcp"
+version = "0.1.0"
+description = "MCP server for accessing public TradingView data (technical analysis, indicators, recommendations)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Adriano" }
+]
+keywords = ["mcp", "tradingview", "trading", "technical-analysis", "stocks", "crypto"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "tradingview-ta>=3.3.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+tradingview-mcp = "tradingview_mcp:mcp.run"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/tradingview-mcp"
+Repository = "https://github.com/yourusername/tradingview-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
